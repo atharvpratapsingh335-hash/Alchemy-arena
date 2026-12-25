@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alchemy Arena — Phase 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="selectScreen" class="screen">
+      <div class="eyebrow">A M E S T R I S  •  COMBAT TRIAL</div>
+      <h1>ALCHEMY <span>ARENA</span></h1>
+      <p class="intro">Choose your fighter. Master equivalent exchange. Survive the waves and Homunculus bosses.</p>
+      <div id="characterGrid" class="character-grid"></div>
+      <div class="select-footer">
+        <span>WASD Move</span><span>Mouse Aim</span><span>Click Attack</span>
+        <span>Q / E Abilities</span><span>Space Dash</span><span>R Switch at Game Over</span>
+      </div>
+      <button id="startButton" class="primary" disabled>ENTER THE ARENA</button>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <header class="hud">
+        <div class="identity">
+          <span id="playerPortrait" class="portrait">E</span>
+          <div><b id="playerName">Edward Elric</b><small id="waveLabel">WAVE 1</small></div>
+        </div>
+        <div class="meters">
+          <div class="meter-label"><span>HP</span><b id="hpText">100 / 100</b></div>
+          <div class="meter hp"><i id="hpFill"></i></div>
+          <div class="meter-label"><span>ALCHEMY</span><b id="alchemyText">100 / 100</b></div>
+          <div class="meter alchemy"><i id="alchemyFill"></i></div>
+        </div>
+        <div class="hud-right">
+          <span id="scoreCount">KO 0</span>
+          <span id="enemyCount">ENEMIES 0</span>
+          <button id="pauseButton" class="small" aria-label="Pause">Ⅱ</button>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="600"></canvas>
+
+        <!-- Dedicated Boss Health Bar -->
+        <div id="bossBar" class="boss-bar hidden">
+          <div class="boss-bar-top">
+            <span id="bossName">HOMUNCULUS</span>
+            <b id="bossHpText">300 / 300</b>
+          </div>
+          <div class="boss-meter"><i id="bossHpFill"></i></div>
+        </div>
+
+        <!-- Touch Controls (preserved & refined for tablet) -->
+        <div id="touchControls" class="touch-controls">
+          <div class="stick-zone" id="moveZone"><div class="stick-base"><div class="stick-knob" id="moveKnob"></div></div><span>MOVE</span></div>
+          <div class="touch-actions">
+            <button class="touch-btn attack-btn" id="touchAttack" type="button">ATTACK</button>
+            <button class="touch-btn ability-q" id="touchQ" type="button">Q</button>
+            <button class="touch-btn ability-e" id="touchE" type="button">E</button>
+            <button class="touch-btn dash-btn" id="touchDash" type="button">DASH</button>
+          </div>
+          <div class="stick-zone aim-zone" id="aimZone"><div class="stick-base"><div class="stick-knob" id="aimKnob"></div></div><span>AIM</span></div>
+        </div>
+
+        <div id="pauseOverlay" class="overlay hidden">
+          <h2>PAUSED</h2>
+          <p>Press Escape or tap Pause to continue</p>
+          <button id="resumeButton" class="primary">RESUME</button>
+        </div>
+        <div id="gameOverOverlay" class="overlay hidden">
+          <div class="eyebrow">TRIAL COMPLETE</div>
+          <h2>GAME OVER</h2>
+          <p id="finalStats">You reached wave 1.</p>
+          <button id="restartButton" class="primary">PLAY AGAIN</button>
+          <button id="changeCharacterButton" class="secondary">CHANGE CHARACTER (R)</button>
+        </div>
+      </div>
+
+      <footer class="ability-bar">
+        <div><kbd>Q</kbd><span id="abilityQ">Stone Pillar</span></div>
+        <div><kbd>E</kbd><span id="abilityE">Shockwave</span></div>
+        <div><kbd>SPACE</kbd><span>Dash</span></div>
+        <div class="tip">Break nearby props for bonus alchemy • Boss every 3rd wave</div>
+      </footer>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
